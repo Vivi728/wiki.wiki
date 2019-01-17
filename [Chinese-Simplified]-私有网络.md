@@ -2,7 +2,7 @@
 
 设置前确保已经按照[PlatON安装指南]([Chinese-Simplified]%20安装指南)安装好PlatON。
 
-本文假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`，请确保将 ***PlatON安装指南*** 中生成的`platon`程序已经拷贝到工作目录。注意后续均在工作目录下进行。
+本文假设Ubuntu环境下工作目录为 `~/platon-node` ，Windows环境下工作目录为 `D:\platon-node`。注意后续均在工作目录下进行。
 
 ## 单节点环境
 
@@ -342,7 +342,7 @@ $ nohup ./platon ... --nodekey "./data1/platon/nodekey" >> node1.log 2>&1 &
 
 MPC 计算功能是PlatON 平台支持的安全多方计算功能，为实现隐私计算提供基础设施。更多MPC相关请[参考这里](%5bChinese-Simplified%5d-%e9%9a%90%e7%a7%81%e5%90%88%e7%ba%a6%e5%bc%80%e5%8f%91%e6%8c%87%e5%8d%97)。**MPC计算功能仅能在[集群环境](#PlatON-%e9%9b%86%e7%be%a4%e7%8e%af%e5%a2%83)下启用，并且当前只支持 Ubuntu 系统。**
 
-如需要使用MPC计算功能，首先务必确保是用[源码编译安装](%5bChinese-Simplified%5d-%e5%ae%89%e8%a3%85%e6%8c%87%e5%8d%97#%e6%ba%90%e7%a0%81%e7%bc%96%e8%af%91%e5%ae%89%e8%a3%85)带 `MPC` 功能的 `platon` 二进制可执行程序。并且下载配置了 [mpclib](https://download.platon.network/mpclib.tar.gz) 依赖库文件。
+如需要使用MPC计算功能，首先务必确保是用[源码编译安装](%5bChinese-Simplified%5d-%e5%ae%89%e8%a3%85%e6%8c%87%e5%8d%97#%e6%ba%90%e7%a0%81%e7%bc%96%e8%af%91%e5%ae%89%e8%a3%85)带 `MPC` 功能的 `platon` 二进制可执行程序。并且下载配置了 mpclib 依赖库文件。
 
 在启动节点时还需要如下操作：
 
@@ -351,30 +351,6 @@ MPC 计算功能是PlatON 平台支持的安全多方计算功能，为实现隐
 ```bash
 $ env | grep LD_LIBRARY_PATH
 LD_LIBRARY_PATH=/home/platon/platon-node/mpclib
-```
-
-若没有配置需按以下步骤配置:
-
-- 下载 MPC 计算依赖库 [mpclib](https://download.platon.network/mpclib.tar.gz) 到启动节点的服务器，保存文件在节点路径 `~/platon-node/` 下，解压文件。
-
-```bash
-$ pwd
-/home/platon/platon-node
-$ tar -xzvf mpclib.tar.gz
-```
-
-- 解压后，在`~/platon-node/` 路径下出现 mpclib 文件夹。
-
-- 使用root用户或者sudo权限打开profile文件
-
-```bash
-$ vi /etc/profile
-```
-
-- 添加环境变量，其中，`XXXX` 在本机为 platon 用户。开发者需改为自己登录的用户。
-
-```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/XXXX/platon-node/mpclib
 ```
 
 2.MPC计算服务通信使用单独的端口，默认为8201。若在一台机器上启用多个计算节点，需启用 `--mpc.ice` 选项，以显式声明的方式开启MPC计算功能

@@ -8,7 +8,7 @@
 - [FAQs](https://github.com/PlatONnetwork/wiki/wiki/[English]%20FAQs)
 
 **User Interfaces**
-- [Command line interface](https://github.com/PlatONnetwork/wiki/wiki/Command-line-interface)
+- [Command line interface](https://github.com/PlatONnetwork/wiki/wiki/_Command-line-interface)
 - [Samurai Wallet](https://github.com/PlatONnetwork/wiki/wiki/[English]%20Samurai-Wallet)
 
 **Development**
@@ -26,7 +26,7 @@
 **Technologies**
 - [Webassebly on PlatON](https://github.com/PlatONnetwork/wiki/wiki/_PlatON-WebAssembly)
 - [Concurrent BFT](https://github.com/PlatONnetwork/wiki/wiki/_Concurrent-BFT)
-- Probabilistic POS
+- [Probabilistic POS](https://github.com/PlatONnetwork/wiki/wiki/_Probabilistic-POS)
 - Secure Multi-Party Computation
 - Verifiable Computation
 - RELOAD overlay network
